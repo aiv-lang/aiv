@@ -4,6 +4,7 @@ This is the canonical version history for the language, compiler, Kit and runtim
 
 ## Unreleased
 
+- The Kit now asks for a decision with `P003` when an effect list after an unread parameter leaves two possible meanings. For `f _who!Print Person`, write `f!Print _who Person` for a parameter of type `Person` or `f!Person,Print _who` for two effects. In dev.6 a build could drop the name `Person`.
 - Fixed a regression in dev.5 that could stop `aivk grants --expect` from closing a service or activating forms during the [history walk of an erasure](docs/guide/pages/erasing-a-person.md#the-end). The short write batches still check the contract.
 - `aivk people erase` now follows the active forms when it encrypts old versions again. From a project whose forms were not active, it could show everybody what lies in a record that the active forms hide. Now it leaves the versions of such a record and reports `P469`. Run it again with [the project whose forms are active](docs/guide/pages/erasing-a-person.md#the-end), and give your timer that project whenever you activate other forms.
 - `aivk grants` with stricter forms now also hides what lies in a record if the erasure of somebody with a part in it has not ended. Before, that waited for the end of the erasure.
