@@ -2,6 +2,10 @@
 
 This is the canonical version history for the language, compiler, Kit and runtime. See the [current guide](docs/research/current.md) for supported commands and limits. Each earlier entry describes its own snapshot. The [evidence index](docs/research/changelog.md) explains how to trace a change to its original tests.
 
+## Unreleased
+
+- **A site that passed can now fail.** A text needs a [contrast of 4.5:1](docs/guide/pages/aiv-toml.md#the-contrast-of-a-text) with the color behind it. A declared pair with less gives `H015`, also for a dark theme and in `aivk build`. A text that Chromium measures with less gives `Y025`. Before, only equal colors failed. Write the shade that the message names. If a design that was made elsewhere has such a pair, whoever owns it can name the pair in `low_contrast` under `[design]` in `aiv.toml`, or ask for another number with `contrast`. `aivk check` prints what `aiv.toml` accepts. The check still [skips some texts](docs/guide/pages/judging-a-page.md#text-and-background-colors), such as one in a box with a shadow, and says how many.
+
 ## 0.3.1-dev.7
 
 - Fixed a regression in dev.5 that could stop `aivk grants --expect` from closing a service or activating forms during the [history walk of an erasure](docs/guide/pages/erasing-a-person.md#the-end). The short write batches still check the contract.
